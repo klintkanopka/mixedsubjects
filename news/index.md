@@ -1,5 +1,28 @@
 # Changelog
 
+## mixedsubjects 1.1.1
+
+- [`optimal_design()`](http://klintkanopka.com/mixedsubjects/reference/optimal_design.md):
+  fixed the projected variance for D-T DiP (`"dt_dip"`). The
+  prediction-pool term was built from the variances of the predictions
+  in the observed arms and their covariance in the unobserved pool. When
+  the two predictions are highly correlated, those three moments can
+  imply a correlation above 1; the pool term then becomes negative and
+  the routine could recommend a D-T DiP design with very few
+  prediction-only units and a projected variance far below anything
+  achievable. All three moments of the pool term now come from the
+  unobserved pool, so the term is a genuine variance and the D-T DiP
+  projection can never be worse than the DiP++ projection at the same
+  allocation.
+- Design recommendations and projected variances from
+  [`optimal_design()`](http://klintkanopka.com/mixedsubjects/reference/optimal_design.md)
+  can change whenever both predictions are available. Results computed
+  with earlier versions should be rerun.
+- The estimators are unchanged:
+  [`msd_dt_dip()`](http://klintkanopka.com/mixedsubjects/reference/msd_dt_dip.md)
+  and every other estimation function return the same estimates and
+  standard errors as in 1.1.0.
+
 ## mixedsubjects 1.1.0
 
 This release brings the package in line with the finite-sample theory in

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">mixedsubjects</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -37,6 +37,13 @@
       <small>Source: <a href="https://github.com/klintkanopka/mixedsubjects/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.1.1" id="mixedsubjects-111">mixedsubjects 1.1.1<a class="anchor" aria-label="anchor" href="#mixedsubjects-111"></a></h2>
+<ul><li>
+<code><a href="../reference/optimal_design.html">optimal_design()</a></code>: fixed the projected variance for D-T DiP (<code>"dt_dip"</code>). The prediction-pool term was built from the variances of the predictions in the observed arms and their covariance in the unobserved pool. When the two predictions are highly correlated, those three moments can imply a correlation above 1; the pool term then becomes negative and the routine could recommend a D-T DiP design with very few prediction-only units and a projected variance far below anything achievable. All three moments of the pool term now come from the unobserved pool, so the term is a genuine variance and the D-T DiP projection can never be worse than the DiP++ projection at the same allocation.</li>
+<li>Design recommendations and projected variances from <code><a href="../reference/optimal_design.html">optimal_design()</a></code> can change whenever both predictions are available. Results computed with earlier versions should be rerun.</li>
+<li>The estimators are unchanged: <code><a href="../reference/msd_dt_dip.html">msd_dt_dip()</a></code> and every other estimation function return the same estimates and standard errors as in 1.1.0.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.1.0" id="mixedsubjects-110">mixedsubjects 1.1.0<a class="anchor" aria-label="anchor" href="#mixedsubjects-110"></a></h2>
 <p>This release brings the package in line with the finite-sample theory in the Supplementary Information of the accompanying paper. Standard errors change for all four cross-fit estimators, and point estimates change slightly for three of them. Analyses run with 1.0.0 should be rerun.</p>

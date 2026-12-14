@@ -758,7 +758,7 @@ print(design)
 #> 
 #> Expected Performance:
 #>   Variance:  0.0019 
-#>   SE:        0.0431 
+#>   SE:        0.0434 
 #> 
 #> Budget:
 #>   Total:    $5,000
@@ -774,7 +774,7 @@ print(design)
 #>         DT   960   20000 0.0438
 #>        DIP   960   10000 0.0438
 #>     DIP_PP   970    7500 0.0434
-#>     DT_DIP   970    7500 0.0431
+#>     DT_DIP   970    7500 0.0434
 ```
 
 ### Interpreting the Results
@@ -997,14 +997,14 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] mixedsubjects_1.1.0
+#> [1] mixedsubjects_1.1.1
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] digest_0.6.39     desc_1.4.3        R6_2.6.1          fastmap_1.2.0    
-#>  [5] xfun_0.62         cachem_1.1.0      knitr_1.52        htmltools_0.5.9  
-#>  [9] rmarkdown_2.32    lifecycle_1.0.5   cli_3.6.6         sass_0.4.10      
-#> [13] pkgdown_2.2.1     textshaping_1.0.5 jquerylib_0.1.4   systemfonts_1.3.3
-#> [17] compiler_4.6.2    tools_4.6.2       ragg_1.5.2        bslib_0.12.0     
+#>  [5] xfun_0.63         cachem_1.1.0      knitr_1.52        htmltools_0.5.9  
+#>  [9] rmarkdown_2.32    lifecycle_1.0.5   cli_3.6.6         sass_0.5.0       
+#> [13] pkgdown_2.2.1     textshaping_1.1.0 jquerylib_0.1.4   systemfonts_1.3.6
+#> [17] compiler_4.6.2    tools_4.6.2       ragg_1.6.0        bslib_0.12.0     
 #> [21] evaluate_1.0.5    yaml_2.3.12       otel_0.3.0        jsonlite_2.0.0   
 #> [25] rlang_1.3.0       fs_2.1.0
 ```
