@@ -265,8 +265,14 @@ extract_pilot_moments <- function(pilot_data) {
   }
 
   if (pilot_data$has_both_predictions && !is.null(unobs)) {
+    # Moments of the prediction-pool term. Every unobserved unit carries both
+    # predictions, so these four come from the same rows and always form a
+    # valid covariance matrix: var_S_diff equals
+    # var_S1_pool + var_S0_pool - 2 * cov_S1_S0 exactly.
     moments$var_S_diff <- var(unobs$S1 - unobs$S0)
     moments$cov_S1_S0 <- cov(unobs$S1, unobs$S0)
+    moments$var_S1_pool <- var(unobs$S1)
+    moments$var_S0_pool <- var(unobs$S0)
   }
 
   return(moments)
@@ -393,11 +399,18 @@ expected_variance <- function(estimator, n_obs, n_unobs, treatment_prob, moments
         cov_YS_0 <- moments$cov_Y0_S0
         cov_S1_S0 <- moments$cov_S1_S0
 
-        # Coupled optimal lambdas (shared with estimate_lambda_dt_dip()). Pilot
-        # moments provide a single variance per prediction, so the observed and
-        # unobserved variances coincide here.
+        # Moments of the pool term Var(lambda1 * S1 - lambda0 * S0) / m all
+        # come from the unobserved pool. Mixing the observed-arm variances with
+        # the pool covariance (as before version 1.1.1) can imply a
+        # correlation above 1 when S1 and S0 are nearly collinear, which makes
+        # the pool term negative and the projection far too optimistic.
+        var_S1_u <- moments$var_S1_pool
+        var_S0_u <- moments$var_S0_pool
+        if (is.null(var_S1_u) || is.null(var_S0_u)) return(NA)
+
+        # Coupled optimal lambdas (solver shared with estimate_lambda_dt_dip()).
         lambdas <- solve_dt_dip_lambda(
-          var_S1_unobs = var_S1, var_S0_unobs = var_S0,
+          var_S1_unobs = var_S1_u, var_S0_unobs = var_S0_u,
           cov_S1_S0_unobs = cov_S1_S0,
           var_S1_obs = var_S1, var_S0_obs = var_S0,
           cov_YS_1 = cov_YS_1, cov_YS_0 = cov_YS_0,
@@ -406,8 +419,9 @@ expected_variance <- function(estimator, n_obs, n_unobs, treatment_prob, moments
         lambda1 <- lambdas$lambda1
         lambda0 <- lambdas$lambda0
 
-        # Unlabeled variance
-        var_weighted_diff <- lambda1^2 * var_S1 + lambda0^2 * var_S0 -
+        # Unlabeled variance: a genuine sample variance, non-negative for any
+        # lambda, and equal to lambda^2 * var_S_diff when lambda1 = lambda0
+        var_weighted_diff <- lambda1^2 * var_S1_u + lambda0^2 * var_S0_u -
                              2 * lambda1 * lambda0 * cov_S1_S0
         var_U <- var_weighted_diff / m
 
